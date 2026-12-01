@@ -1,0 +1,163 @@
+{
+  "feature_names": [
+    "age",
+    "sex",
+    "systolic_bp",
+    "diastolic_bp",
+    "total_cholesterol",
+    "fasting_glucose",
+    "bmi",
+    "sleep_hours",
+    "exercise_minutes",
+    "dietary_sodium_score",
+    "stress_index",
+    "smoking",
+    "alcohol"
+  ],
+  "feature_metadata": {
+    "age": {
+      "label": "Age",
+      "unit": "years",
+      "tier": "clinical",
+      "immutable": true,
+      "min": 18,
+      "max": 100
+    },
+    "sex": {
+      "label": "Biological Sex",
+      "unit": "M/F (1/0)",
+      "tier": "clinical",
+      "immutable": true,
+      "min": 0,
+      "max": 1
+    },
+    "systolic_bp": {
+      "label": "Systolic BP",
+      "unit": "mmHg",
+      "tier": "clinical",
+      "immutable": false,
+      "min": 60,
+      "max": 260
+    },
+    "diastolic_bp": {
+      "label": "Diastolic BP",
+      "unit": "mmHg",
+      "tier": "clinical",
+      "immutable": false,
+      "min": 40,
+      "max": 160
+    },
+    "total_cholesterol": {
+      "label": "Total Cholesterol",
+      "unit": "mg/dL",
+      "tier": "clinical",
+      "immutable": false,
+      "min": 80,
+      "max": 500
+    },
+    "fasting_glucose": {
+      "label": "Fasting Glucose",
+      "unit": "mg/dL",
+      "tier": "clinical",
+      "immutable": false,
+      "min": 40,
+      "max": 500
+    },
+    "bmi": {
+      "label": "BMI",
+      "unit": "kg/m\u00b2",
+      "tier": "clinical",
+      "immutable": false,
+      "min": 10,
+      "max": 70
+    },
+    "sleep_hours": {
+      "label": "Sleep Duration",
+      "unit": "hrs/night",
+      "tier": "lifestyle",
+      "immutable": false,
+      "min": 4.0,
+      "max": 10.0
+    },
+    "exercise_minutes": {
+      "label": "Daily Physical Activity",
+      "unit": "min/day",
+      "tier": "lifestyle",
+      "immutable": false,
+      "min": 0,
+      "max": 90
+    },
+    "dietary_sodium_score": {
+      "label": "Dietary Sodium Level",
+      "unit": "1\u20135 scale",
+      "tier": "lifestyle",
+      "immutable": false,
+      "min": 1,
+      "max": 5
+    },
+    "stress_index": {
+      "label": "Perceived Stress Index",
+      "unit": "1\u201310 scale",
+      "tier": "lifestyle",
+      "immutable": false,
+      "min": 1,
+      "max": 10
+    },
+    "smoking": {
+      "label": "Smoking History",
+      "unit": "0/1",
+      "tier": "lifestyle",
+      "immutable": false,
+      "min": 0,
+      "max": 1
+    },
+    "alcohol": {
+      "label": "Alcohol Intake",
+      "unit": "drinks/mo",
+      "tier": "lifestyle",
+      "immutable": false,
+      "min": 0,
+      "max": 30
+    }
+  },
+  "feature_medians": {
+    "age": 57.0,
+    "sex": 0.0,
+    "systolic_bp": 126.0,
+    "diastolic_bp": 77.0,
+    "total_cholesterol": 200.0,
+    "fasting_glucose": 95.7,
+    "bmi": 27.44,
+    "sleep_hours": 7.4,
+    "exercise_minutes": 41.0,
+    "dietary_sodium_score": 3.0,
+    "stress_index": 3.0,
+    "smoking": 0.0,
+    "alcohol": 1.0
+  },
+  "risk_thresholds": {
+    "low_max": 0.3,
+    "moderate_max": 0.6
+  },
+  "metrics": {
+    "accuracy": 0.8271,
+    "precision": 0.2982,
+    "recall": 0.8405,
+    "f1_score": 0.4402,
+    "roc_auc": 0.9148,
+    "train_seconds": 1.28,
+    "test_rows": 61720,
+    "sample_shap_latency_ms": 5.26
+  },
+  "provenance": {
+    "primary_training_dataset": "CVD_lifestyle_clean.csv",
+    "inspected_datasets": [
+      "CVD_cleaned.csv",
+      "CVD_lifestyle_clean.csv"
+    ],
+    "total_training_rows": 308600,
+    "positive_cvd_rows": 24957,
+    "positive_rate": 0.0809,
+    "harmonization_notes": "Both workspace CSVs (CVD_cleaned.csv and CVD_lifestyle_clean.csv) share the CDC BRFSS schema. age, sex, bmi, smoking, alcohol, and exercise activity are mapped directly; clinical biomarkers (systolic_bp, diastolic_bp, total_cholesterol, fasting_glucose) and daily habit scales (sleep_hours, dietary_sodium_score, stress_index) are harmonized from BRFSS clinical proxies (diabetes status, general_health_score, depression, fried potato / fruit / vegetable intake)."
+  }
+}
